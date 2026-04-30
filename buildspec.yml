@@ -1,0 +1,20 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      dotnet: 8
+
+  build:
+    commands:
+      - echo Build started: $(date)
+      - dotnet restore
+      - dotnet build --configuration Release
+      - dotnet publish --configuration Release --output ./publish
+      - echo Build complete
+
+artifacts:
+  files:
+    - '**/*'
+  base-directory: publish
+  discard-paths: no
