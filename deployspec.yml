@@ -1,0 +1,10 @@
+# BlueGreenApi/deployspec.yml
+version: 0.2
+
+phases:
+  build:
+    commands:
+      - echo Deploy started: $(date)
+      - chmod +x scripts/deploy.sh
+      - bash scripts/deploy.sh
+      - echo Deploy complete: $(date)
